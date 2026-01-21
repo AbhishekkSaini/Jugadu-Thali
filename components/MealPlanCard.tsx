@@ -75,6 +75,15 @@ const MealItem: React.FC<{
   );
 };
 
+const getDesiBudgetLabel = (status: string) => {
+  switch (status) {
+    case 'Within Budget': return '💰 Ambani Mode (Budget Balwan)';
+    case 'Tight': return '🤏 Paisa Vasool (Tight but Right)';
+    case 'Infeasible': return '🚫 Abba Nahi Maanenge (Impossible Budget)';
+    default: return '🥘 Thali Approved';
+  }
+};
+
 const MealPlanCard: React.FC<Props> = ({ plan, userState, reminders, onUpdatePlan, onReset }) => {
   const [swappingId, setSwappingId] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<'meals' | 'grocery'>('meals');
@@ -117,10 +126,13 @@ const MealPlanCard: React.FC<Props> = ({ plan, userState, reminders, onUpdatePla
         aria-label="Daily Schedule and Reminders"
         className="bg-white rounded-[3rem] p-10 shadow-xl border border-gray-100"
       >
-        <div className="flex justify-between items-start mb-8">
+        <div className="flex flex-col md:flex-row justify-between items-start mb-8 gap-4">
           <div>
             <h3 className="text-sm font-black uppercase tracking-[0.4em] text-gray-400">Smart Schedule</h3>
             <p className="text-[10px] font-bold text-gray-500 mt-1">{plan.personaInsight}</p>
+            <div className="mt-3 inline-block px-4 py-1.5 bg-orange-50 text-orange-600 rounded-full text-[10px] font-black uppercase border border-orange-100">
+              {getDesiBudgetLabel(plan.budgetStatus)}
+            </div>
           </div>
           <button 
             aria-label="Download full 3-day meal plan as an ICS calendar file"

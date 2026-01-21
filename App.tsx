@@ -16,6 +16,7 @@ import LoadingScreen from './components/LoadingScreen';
 import MealPlanCard from './components/MealPlanCard';
 import ChatBot from './components/ChatBot';
 import { APP_CONFIG } from './config';
+import { playCookerWhistle, triggerSpiceConfetti } from './utils/jugaadExtras';
 
 const App: React.FC = () => {
   const [step, setStep] = useState(1);
@@ -77,7 +78,6 @@ const App: React.FC = () => {
 
   const goToStep4 = () => {
     const pantryErr = validatePantry(pantry);
-    // Fix: Passing correct parameter type (number) from APP_CONFIG instead of 'pantry' string array.
     const lockErr = validateLockedIngredients(lockedPantry, APP_CONFIG.MIN_PANTRY_LOCKS);
     
     if (pantryErr || lockErr) {
@@ -105,6 +105,11 @@ const App: React.FC = () => {
       setPlan(result);
       refreshSchedule(result);
       setStep(5);
+      
+      // DESI TOUCH: Whistle and Confetti!
+      playCookerWhistle();
+      triggerSpiceConfetti();
+
     } catch (err: any) {
       setValErrors({ global: `System Error: ${err.message || "Failed to negotiate your thali plan."}` });
     } finally {
